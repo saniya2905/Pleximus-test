@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PlexiAgent AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>PlexiAgent AI</h1>
+    <p>Multi-Tool Web Assistant &mdash; Calculator, Weather, Text Utility, Currency Converter</p>
+  </header>
+
+  <main>
+
+    <!-- CALCULATOR -->
+    <section class="card">
+      <h2>Calculator</h2>
+      <form method="POST">
+        <input type="hidden" name="tool" value="calc">
+        <input type="text" name="expression" placeholder="e.g. 25 * 18  or  15% of 800"
+               value="{{ form.get('expression', '') if form.get('tool') == 'calc' else '' }}">
+        <button type="submit">Calculate</button>
+      </form>
+      {% if errors.calc %}<p class="error">{{ errors.calc }}</p>{% endif %}
+      {% if results.calc is not none %}<p class="result">Result: {{ results.calc }}</p>{% endif %}
+    </section>
+
+    <!-- WEATHER -->
+    <section class="card">
+      <h2>Weather</h2>
+      <form method="POST">
+        <input type="hidden" name="tool" value="weather">
+        <input type="text" name="city" placeholder="e.g. Ratnagiri"
+               value="{{ form.get('city', '') if form.get('tool') == 'weather' else '' }}">
+        <button type="submit">Get Weather</button>
+      </form>
+      {% if errors.weather %}<p class="error">{{ errors.weather }}</p>{% endif %}
+      {% if results.weather %}
+        <p class="result">
+          {{ results.weather.city }}: {{ results.weather.temp }}&deg;C,
+          {{ results.weather.condition }}, wind {{ results.weather.wind }} km/h
+        </p>
+      {% endif %}
+    </section>
+
+    <!-- TEXT UTILITY -->
+    <section class="card">
+      <h2>Text Utility</h2>
+      <form method="POST">
+        <input type="hidden" name="tool" value="text">
+        <input type="text" name="text" placeholder="Enter text"
+               value="{{ form.get('text', '') if form.get('tool') == 'text' else '' }}">
+        <select name="operation">
+          <option value="word_count">Word Count</option>
+          <option value="char_count">Character Count</option>
+          <option value="reverse">Reverse</option>
+          <option value="uppercase">UPPERCASE</option>
+          <option value="lowercase">lowercase</option>
+        </select>
+        <button type="submit">Run</button>
+      </form>
+      {% if errors.text %}<p class="error">{{ errors.text }}</p>{% endif %}
+      {% if results.text is not none %}<p class="result">Result: {{ results.text }}</p>{% endif %}
+    </section>
+
+    <!-- CURRENCY CONVERTER -->
+    <section class="card">
+      <h2>Currency Converter</h2>
+      <form method="POST">
+        <input type="hidden" name="tool" value="currency">
+        <input type="number" step="any" name="amount" placeholder="Amount"
+               value="{{ form.get('amount', '') if form.get('tool') == 'currency' else '' }}">
+        <input type="text" name="from_currency" placeholder="From (e.g. USD)" maxlength="3"
+               value="{{ form.get('from_currency', '') if form.get('tool') == 'currency' else '' }}">
+        <input type="text" name="to_currency" placeholder="To (e.g. INR)" maxlength="3"
+               value="{{ form.get('to_currency', '') if form.get('tool') == 'currency' else '' }}">
+        <button type="submit">Convert</button>
+      </form>
+      {% if errors.currency %}<p class="error">{{ errors.currency }}</p>{% endif %}
+      {% if results.currency %}
+        <p class="result">
+          {{ results.currency.amount }} {{ results.currency.from }} =
+          {{ results.currency.converted }} {{ results.currency.to }}
+          (rate: {{ results.currency.rate }})
+        </p>
+      {% endif %}
+    </section>
+
+  </main>
+
+  <footer>
+    <p>PlexiAgent AI &mdash; Pleximus Inc. AI Hackathon</p>
+  </footer>
+</body>
+</html>
